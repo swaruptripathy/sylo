@@ -1,0 +1,39 @@
+# Node.js dependencies
+node_modules
+
+# Next.js build files
+.next
+out
+
+# Production files
+dist
+build
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker and Traefik deployment files - keep these out of the repository
+docker-compose*.yml
+Dockerfile
+.dockerignore
+traefik_config/
+traefik/
+traefik-compose.yml
+
+# Certificates and secrets
+*.pem
+*.key
+acme.json
+
+# OS specific files
+.DS_Store
+Thumbs.db

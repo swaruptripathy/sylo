@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-rgb: 245, 245, 245;
+  --secondary: 107, 114, 128;
+}
+
+.dark {
+  --foreground-rgb: 229, 231, 235;
+  --background-rgb: 0, 0, 0;
+  --secondary: 156, 163, 175;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 dark:from-blue-500 dark:to-blue-400 dark:hover:from-blue-600 dark:hover:to-blue-500 text-white font-medium py-2.5 px-5 rounded-lg shadow-sm hover:shadow transition-all duration-300;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2.5 px-5 rounded-lg shadow-sm hover:shadow border border-gray-200 dark:border-zinc-700 transition-all duration-300;
+  }
+  .input-standard {
+    @apply w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:focus:ring-blue-400/30 focus:border-blue-500 shadow-sm transition-all duration-300;
+  }
+  .card {
+    @apply bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 dark:border-zinc-800/50 transition-all duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--secondary), 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(var(--secondary), 0.5);
+}
+
+/* Keyframes for animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float 7s ease-in-out infinite 1s; }
+.animate-float-slow { animation: float 8s ease-in-out infinite 2s; }
+.animate-pulse-delayed { animation: pulse 5s ease-in-out infinite 1s; }
+.animate-fade-in-up { animation: fadeIn 0.7s ease-out forwards; opacity: 0; }
